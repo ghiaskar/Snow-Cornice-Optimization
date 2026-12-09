@@ -1,8 +1,20 @@
+![Snow Cornice Optimization](docs/sco_banner.png)
+
 # Snow Cornice Optimization (SCO)
+
+[![MATLAB](https://img.shields.io/badge/MATLAB-R2016b%2B-orange.svg)](https://www.mathworks.com/products/matlab.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
 
 MATLAB implementation of **Snow Cornice Optimization (SCO)**, a physics-inspired metaheuristic for continuous optimization. SCO models three processes involved in the formation of snow cornices (saltation, deposition and vortex-induced redistribution) and builds them on the L-SHADE framework.
 
 This is the implementation used in the experiments of the paper listed below. For the same random seed, it gives exactly the same results as the benchmark version used to produce the paper.
+
+## From snow cornices to search mechanisms
+
+![Natural processes and search mechanisms of SCO](docs/sco_mechanisms.png)
+
+During a snowstorm, wind lifts snow grains and carries them over a ridge in short hops (saltation). Near the crest the grains settle (deposition), and the deposit grows into an overhanging cornice. Below the lip, a lee vortex redistributes part of the snow. As the storm weakens, the movements become shorter. SCO uses these processes as search mechanisms: each grain is a candidate solution, and the crest is the best region found so far.
 
 ## Files
 
@@ -45,6 +57,10 @@ Place all files in the same folder and run `SCO_demo.m`. The script applies SCO 
 fobj = @(x) sum(x .^ 2);
 [xbest, fbest] = SCO(fobj, -100, 100, 30, 300000);
 ```
+
+![Convergence of SCO on shifted test functions](docs/sco_convergence.png)
+
+*Median error and interquartile range of 15 independent runs of SCO on four shifted functions (D = 10, 100,000 function evaluations).*
 
 The algorithm stops exactly when `MaxFEs` evaluations have been used. Constraints can be handled through the objective function, for example with a penalty term.
 
