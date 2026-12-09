@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the article and the software."
+title: "Snow Cornice Optimization (SCO): MATLAB implementation"
+version: 1.0.0
+date-released: 2026-12-09
+license: MIT
+type: software
+authors:
+  - family-names: Ghiaskar
+    given-names: Ahmad
+    affiliation: "Toronto Metropolitan University"
+keywords:
+  - metaheuristic
+  - global optimization
+  - physics-inspired algorithm
+  - differential evolution
+  - snow cornice optimization
+preferred-citation:
+  type: article
+  title: "Snow cornice optimization: A new physics-inspired metaheuristic algorithm"
+  authors:
+    - family-names: Ghiaskar
+      given-names: Ahmad
+    - family-names: Bougherara
+      given-names: Habiba
